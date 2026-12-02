@@ -6,6 +6,7 @@ export const CAMPUS_ANNOUNCEMENTS: CampusAnnouncement[] = [
     sender: 'REGISTRAR',
     title: 'Enrollment reminders for Second Semester',
     message: 'Please settle your accounts before the priority registration period starts next week.',
+    category: 'Academic',
     read: false,
   },
   {
@@ -13,6 +14,7 @@ export const CAMPUS_ANNOUNCEMENTS: CampusAnnouncement[] = [
     sender: 'STUDENT AFFAIRS',
     title: 'New Campus Orientation and Guidelines',
     message: 'All freshman students are required to attend the orientation at the main auditorium.',
+    category: 'Events',
     read: false,
   },
   {
@@ -20,6 +22,7 @@ export const CAMPUS_ANNOUNCEMENTS: CampusAnnouncement[] = [
     sender: 'LIBRARY',
     title: 'Extended Operating Hours during Midterms',
     message: 'The main library will remain open until 10:00 PM starting next Monday.',
+    category: 'Notice',
     read: false,
   },
 ];

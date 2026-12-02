@@ -12,6 +12,10 @@ export default function AnnouncementsLayout() {
         name="[id]"
         options={{ title: 'Announcement Details' }}
       />
+      <Stack.Screen
+        name="submit"
+        options={{ title: 'Submit Announcement' }}
+      />
     </Stack>
   );
 }

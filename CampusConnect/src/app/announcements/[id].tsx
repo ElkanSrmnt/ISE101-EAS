@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
 import { CAMPUS_ANNOUNCEMENTS } from '../../constants/announcements';
 
 export default function AnnouncementDetailsScreen() {
@@ -14,15 +14,30 @@ export default function AnnouncementDetailsScreen() {
         <Text style={styles.errorText}>
           This announcement may have been removed, or its link is incomplete.
         </Text>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.backButton}
+          onPress={() => router.back()}
+        >
+          <Text style={styles.backButtonText}>Back to Previous Screen</Text>
+        </Pressable>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
+      <Text style={styles.categoryText}>Category: {announcement.category}</Text>
       <Text style={styles.senderText}>{announcement.sender}</Text>
       <Text style={styles.titleText}>{announcement.title}</Text>
       <Text style={styles.messageText}>{announcement.message}</Text>
+      <Pressable
+        accessibilityRole="button"
+        style={styles.backButton}
+        onPress={() => router.back()}
+      >
+        <Text style={styles.backButtonText}>Back to Previous Screen</Text>
+      </Pressable>
     </View>
   );
 }
@@ -39,6 +54,12 @@ const styles = StyleSheet.create({
     color: '#1E40AF',
     marginBottom: 8,
     letterSpacing: 0.5,
+  },
+  categoryText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#174A7E',
+    marginBottom: 8,
   },
   titleText: {
     fontSize: 22,
@@ -60,5 +81,18 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 15,
     color: '#64748B',
+    marginBottom: 16,
+  },
+  backButton: {
+    backgroundColor: '#174A7E',
+    borderRadius: 8,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginTop: 20,
+  },
+  backButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
 });

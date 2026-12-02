@@ -1,10 +1,11 @@
 
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { AnnouncementProvider } from '../context/AnnouncementContext';
 
 export default function RootLayout() {
   return (
-    <>
+    <AnnouncementProvider>
       <StatusBar style="dark" />
       <Tabs
         screenOptions={{
@@ -36,7 +37,7 @@ export default function RootLayout() {
           options={{ href: null }}
         />
       </Tabs>
-    </>
+    </AnnouncementProvider>
   );
 }
   

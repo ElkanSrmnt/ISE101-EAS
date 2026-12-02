@@ -1,8 +1,12 @@
 
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AnnouncementPanel } from '../../components/AnnouncementPanel';
+import { useAnnouncementContext } from '../../context/AnnouncementContext';
 
 export default function AnnouncementsScreen() {
+  const { submittedCount } = useAnnouncementContext();
+
   return (
     <ScrollView
       style={styles.container}
@@ -13,6 +17,19 @@ export default function AnnouncementsScreen() {
         <Text style={styles.subtitle}>
           Stay updated with the latest campus announcements.
         </Text>
+        <Text
+          accessibilityRole="text"
+          style={styles.submittedCount}
+        >
+          Submitted drafts: {submittedCount}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.submitButton}
+          onPress={() => router.push('/announcements/submit')}
+        >
+          <Text style={styles.submitButtonText}>Submit Announcement</Text>
+        </Pressable>
       </View>
 
       <AnnouncementPanel />
@@ -41,5 +58,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748B',
     marginTop: 6,
+  },
+  submittedCount: {
+    alignSelf: 'flex-start',
+    marginTop: 10,
+    backgroundColor: '#DBEAFE',
+    color: '#1D4ED8',
+    fontWeight: '700',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 12,
+  },
+  submitButton: {
+    marginTop: 12,
+    backgroundColor: '#174A7E',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  submitButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

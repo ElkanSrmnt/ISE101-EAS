@@ -12,5 +12,6 @@ export interface CampusAnnouncement {
   sender: string;
   title: string;
   message: string;
+  category: AnnouncementCategory;
   read: boolean;
 }
