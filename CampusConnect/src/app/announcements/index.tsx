@@ -30,6 +30,13 @@ export default function AnnouncementsScreen() {
         >
           <Text style={styles.submitButtonText}>Submit Announcement</Text>
         </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.remoteButton}
+          onPress={() => router.push('/announcements/remote')}
+        >
+          <Text style={styles.remoteButtonText}>View Remote Announcements</Text>
+        </Pressable>
       </View>
 
       <AnnouncementPanel />
@@ -78,6 +85,19 @@ const styles = StyleSheet.create({
   },
   submitButtonText: {
     color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  remoteButton: {
+    marginTop: 10,
+    borderWidth: 1,
+    borderColor: '#174A7E',
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  remoteButtonText: {
+    color: '#174A7E',
     fontSize: 16,
     fontWeight: '700',
   },

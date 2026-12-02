@@ -41,6 +41,22 @@ This command will move the starter code to the **example** directory and create 
 - If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
+## Week 8 - Remote Announcements
+
+Campus Connect includes a remote data screen at **Announcements > View Remote Announcements**.
+It retrieves sample announcement posts from JSONPlaceholder through the `getAnnouncements`
+service.
+
+The screen demonstrates loading, success, empty, HTTP error, network error, and retry states.
+It checks `response.ok` before parsing JSON because `fetch` can resolve for HTTP error responses
+such as 404 or 500. Axios usually rejects non-2xx responses automatically, while `fetch` requires
+the application to check the status manually.
+
+`async` and `await` pause network work while preserving readable asynchronous code. `try/catch`
+handles thrown network or response errors, and `finally` removes the loading state for every
+completed request. API secrets must not be placed in mobile application bundles because users
+can inspect downloaded JavaScript and extract exposed values.
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:

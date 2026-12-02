@@ -16,6 +16,10 @@ export default function AnnouncementsLayout() {
         name="submit"
         options={{ title: 'Submit Announcement' }}
       />
+      <Stack.Screen
+        name="remote"
+        options={{ title: 'Remote Announcements' }}
+      />
     </Stack>
   );
 }
